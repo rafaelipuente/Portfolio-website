@@ -1,0 +1,14 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Campus event finder interface concept</title>
+  <desc id="desc">A list and map inspired event browsing layout.</desc>
+  <rect width="1280" height="720" fill="#1F1F1C"/>
+  <rect x="44" y="44" width="1192" height="632" rx="20" fill="#272723" stroke="#40403A"/>
+  <rect x="90" y="104" width="1100" height="96" rx="14" fill="#2D2D28"/>
+  <rect x="90" y="228" width="500" height="378" rx="14" fill="#2E2E29"/>
+  <rect x="612" y="228" width="578" height="378" rx="14" fill="#30302A"/>
+  <rect x="120" y="268" width="440" height="72" rx="10" fill="#D98C4A" fill-opacity="0.24"/>
+  <rect x="120" y="356" width="440" height="72" rx="10" fill="#383833"/>
+  <rect x="120" y="444" width="440" height="72" rx="10" fill="#383833"/>
+  <circle cx="770" cy="350" r="84" fill="#D98C4A" fill-opacity="0.22"/>
+  <circle cx="940" cy="500" r="56" fill="#3A3A34"/>
+</svg>

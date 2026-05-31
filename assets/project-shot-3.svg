@@ -1,0 +1,14 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Study tracker dashboard interface concept</title>
+  <desc id="desc">A dashboard with progress cards and a timeline graph.</desc>
+  <rect width="1280" height="720" fill="#1F1F1C"/>
+  <rect x="44" y="44" width="1192" height="632" rx="20" fill="#272723" stroke="#40403A"/>
+  <rect x="90" y="104" width="360" height="226" rx="14" fill="#2E2E29"/>
+  <rect x="472" y="104" width="360" height="226" rx="14" fill="#2E2E29"/>
+  <rect x="854" y="104" width="336" height="226" rx="14" fill="#2E2E29"/>
+  <rect x="90" y="356" width="1100" height="250" rx="14" fill="#30302A"/>
+  <polyline points="130,560 250,500 360,520 470,450 610,480 760,420 920,465 1080,405" stroke="#D98C4A" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="470" cy="450" r="9" fill="#D98C4A"/>
+  <circle cx="760" cy="420" r="9" fill="#D98C4A"/>
+  <circle cx="1080" cy="405" r="9" fill="#D98C4A"/>
+</svg>
