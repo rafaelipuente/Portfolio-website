@@ -31,6 +31,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+.site-header {
+  z-index: 1030;
 }
 
 body {
@@ -179,7 +184,7 @@ body > * {
 }
 
 .archive-portrait {
-  max-width: 300px;
+  max-width: 320px;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: var(--space-2);
@@ -464,7 +469,7 @@ a:hover {
   }
 
   .archive-portrait {
-    max-width: 240px;
+    max-width: 260px;
     transform: none;
   }
 }

@@ -4,6 +4,7 @@ const state = {
 
 const themeToggleBtn = document.querySelector("#themeToggle");
 const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+const brandLink = document.querySelector(".brand-mark");
 const sections = Array.from(document.querySelectorAll("main section[id]"));
 const form = document.querySelector("#contactForm");
 const formStatus = document.querySelector("#formStatus");
@@ -37,7 +38,15 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 // Smooth anchor navigation that honors reduced-motion preferences.
-navLinks.forEach((link) => {
+const closeMobileNav = () => {
+  const navCollapse = document.querySelector("#portfolioNav");
+  if (navCollapse?.classList.contains("show") && window.bootstrap?.Collapse) {
+    window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+  }
+};
+
+[brandLink, ...navLinks].forEach((link) => {
+  if (!link) return;
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const id = link.getAttribute("href");
@@ -47,6 +56,7 @@ navLinks.forEach((link) => {
       behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "start"
     });
+    closeMobileNav();
   });
 });
 
