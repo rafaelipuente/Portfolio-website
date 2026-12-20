@@ -103,6 +103,18 @@ body > * {
   color: var(--text);
 }
 
+.portfolio-nav .navbar-toggler {
+  border-color: var(--border);
+}
+
+.portfolio-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+[data-theme="light"] .portfolio-nav .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2829, 28, 26, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
 .portfolio-nav .nav-link {
   color: var(--muted);
   text-transform: uppercase;
@@ -167,7 +179,7 @@ body > * {
 }
 
 .archive-portrait {
-  max-width: 280px;
+  max-width: 300px;
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: var(--space-2);
@@ -179,9 +191,8 @@ body > * {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  object-position: center top;
   border-radius: 10px;
 }
 

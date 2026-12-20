@@ -119,9 +119,19 @@ const loadGithubRepos = async () => {
     if (!response.ok) throw new Error(`GitHub request failed with ${response.status}`);
     const repos = await response.json();
     const hiddenRepoNames = new Set(["nurseprep"]);
+    const featuredRepoNames = ["10-k-analyst", "CompanyDossier", "Traffic-Control-Planner", "AuroraAICompiler"];
     const topRepos = repos
       .filter((repo) => !repo.fork && !hiddenRepoNames.has(repo.name) && typeof repo.description === "string" && repo.description.trim().length > 0)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+      .sort((a, b) => {
+        const aFeatured = featuredRepoNames.indexOf(a.name);
+        const bFeatured = featuredRepoNames.indexOf(b.name);
+        if (aFeatured !== -1 || bFeatured !== -1) {
+          if (aFeatured === -1) return 1;
+          if (bFeatured === -1) return -1;
+          return aFeatured - bFeatured;
+        }
+        return new Date(b.updated_at) - new Date(a.updated_at);
+      })
       .slice(0, 6);
 
     if (topRepos.length === 0) {
