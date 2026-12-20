@@ -1,6 +1,6 @@
 # Rafael Puente Portfolio Website
 
-Single-page personal portfolio built for CS 463/563 Intro to Web Development.
+Single-page personal portfolio for Rafael Puente, Computer Science graduate from Portland State University.
 
 ## Project overview
 

@@ -70,6 +70,12 @@ sections.forEach((section) => observer.observe(section));
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
+const escapeHtml = (value) => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;");
+
 const validateField = (field) => {
   const value = field.value.trim();
   let valid = true;
@@ -95,17 +101,26 @@ form.addEventListener("submit", (event) => {
     formStatus.textContent = "Please correct the highlighted fields before submitting.";
     return;
   }
-  formStatus.textContent = "Message looks great. This demo form is ready for backend integration.";
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const message = form.elements.message.value.trim();
+  const subject = encodeURIComponent(`Portfolio message from ${name}`);
+  const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+  window.location.href = `mailto:rafaelipuente@gmail.com?subject=${subject}&body=${body}`;
+  formStatus.textContent = "Opening your email app with this message.";
   form.reset();
 });
 
 const loadGithubRepos = async () => {
   try {
-    const response = await fetch("https://api.github.com/users/rafaelipuente/repos");
+    const response = await fetch("https://api.github.com/users/rafaelipuente/repos?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" }
+    });
     if (!response.ok) throw new Error(`GitHub request failed with ${response.status}`);
     const repos = await response.json();
+    const hiddenRepoNames = new Set(["nurseprep"]);
     const topRepos = repos
-      .filter((repo) => !repo.fork && typeof repo.description === "string" && repo.description.trim().length > 0)
+      .filter((repo) => !repo.fork && !hiddenRepoNames.has(repo.name) && typeof repo.description === "string" && repo.description.trim().length > 0)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
       .slice(0, 6);
 
@@ -116,9 +131,9 @@ const loadGithubRepos = async () => {
 
     repoList.innerHTML = topRepos.map((repo) => (
       `<li>
-        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a>
+        <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.name)}</a>
         <br>
-        <small>${repo.description}</small>
+        <small>${escapeHtml(repo.description)}</small>
       </li>`
     )).join("");
   } catch (error) {
