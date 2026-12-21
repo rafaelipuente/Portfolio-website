@@ -4,6 +4,7 @@ const state = {
 
 const themeToggleBtn = document.querySelector("#themeToggle");
 const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
+const brandLink = document.querySelector(".brand-mark");
 const sections = Array.from(document.querySelectorAll("main section[id]"));
 const form = document.querySelector("#contactForm");
 const formStatus = document.querySelector("#formStatus");
@@ -37,7 +38,15 @@ themeToggleBtn.addEventListener("click", () => {
 });
 
 // Smooth anchor navigation that honors reduced-motion preferences.
-navLinks.forEach((link) => {
+const closeMobileNav = () => {
+  const navCollapse = document.querySelector("#portfolioNav");
+  if (navCollapse?.classList.contains("show") && window.bootstrap?.Collapse) {
+    window.bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+  }
+};
+
+[brandLink, ...navLinks].forEach((link) => {
+  if (!link) return;
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const id = link.getAttribute("href");
@@ -47,6 +56,7 @@ navLinks.forEach((link) => {
       behavior: prefersReducedMotion ? "auto" : "smooth",
       block: "start"
     });
+    closeMobileNav();
   });
 });
 
@@ -69,6 +79,12 @@ const observer = new IntersectionObserver((entries) => {
 sections.forEach((section) => observer.observe(section));
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+const escapeHtml = (value) => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;");
 
 const validateField = (field) => {
   const value = field.value.trim();
@@ -95,18 +111,37 @@ form.addEventListener("submit", (event) => {
     formStatus.textContent = "Please correct the highlighted fields before submitting.";
     return;
   }
-  formStatus.textContent = "Message looks great. This demo form is ready for backend integration.";
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const message = form.elements.message.value.trim();
+  const subject = encodeURIComponent(`Portfolio message from ${name}`);
+  const body = encodeURIComponent(`${message}\n\nFrom: ${name} <${email}>`);
+  window.location.href = `mailto:rafaelipuente@gmail.com?subject=${subject}&body=${body}`;
+  formStatus.textContent = "Opening your email app with this message.";
   form.reset();
 });
 
 const loadGithubRepos = async () => {
   try {
-    const response = await fetch("https://api.github.com/users/rafaelipuente/repos");
+    const response = await fetch("https://api.github.com/users/rafaelipuente/repos?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" }
+    });
     if (!response.ok) throw new Error(`GitHub request failed with ${response.status}`);
     const repos = await response.json();
+    const hiddenRepoNames = new Set(["nurseprep"]);
+    const featuredRepoNames = ["10-k-analyst", "CompanyDossier", "Traffic-Control-Planner", "AuroraAICompiler"];
     const topRepos = repos
-      .filter((repo) => !repo.fork && typeof repo.description === "string" && repo.description.trim().length > 0)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+      .filter((repo) => !repo.fork && !hiddenRepoNames.has(repo.name) && typeof repo.description === "string" && repo.description.trim().length > 0)
+      .sort((a, b) => {
+        const aFeatured = featuredRepoNames.indexOf(a.name);
+        const bFeatured = featuredRepoNames.indexOf(b.name);
+        if (aFeatured !== -1 || bFeatured !== -1) {
+          if (aFeatured === -1) return 1;
+          if (bFeatured === -1) return -1;
+          return aFeatured - bFeatured;
+        }
+        return new Date(b.updated_at) - new Date(a.updated_at);
+      })
       .slice(0, 6);
 
     if (topRepos.length === 0) {
@@ -116,9 +151,9 @@ const loadGithubRepos = async () => {
 
     repoList.innerHTML = topRepos.map((repo) => (
       `<li>
-        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}</a>
+        <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.name)}</a>
         <br>
-        <small>${repo.description}</small>
+        <small>${escapeHtml(repo.description)}</small>
       </li>`
     )).join("");
   } catch (error) {
